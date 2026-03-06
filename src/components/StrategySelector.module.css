@@ -1,0 +1,18 @@
+.section { margin-bottom: 2rem; overflow: visible; }
+.title { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin: 0 0 1rem 0; text-transform: uppercase; letter-spacing: 0.12em; }
+.grid { display: flex; flex-wrap: nowrap; gap: 1rem; overflow-x: auto; overflow-y: visible; padding: 0.5rem 0 0.4rem 0; scrollbar-width: thin; min-height: 130px; align-items: stretch; }
+.grid::-webkit-scrollbar { height: 6px; }
+.grid::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.card { flex: 0 0 172px; height: 110px; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); text-align: left; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition); box-shadow: var(--shadow-sm); box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border); }
+.card.active { border-color: var(--accent); background: linear-gradient(145deg, var(--accent-soft) 0%, rgba(219, 234, 254, 0.5) 100%); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.cardNew { border-style: dashed; }
+.cardNew .name { color: var(--accent); }
+[data-theme="dark"] .card.active { background: linear-gradient(145deg, var(--accent-soft) 0%, rgba(30, 58, 138, 0.2) 100%); }
+.cardCustom { padding: 0; display: flex; align-items: stretch; position: relative; }
+.cardContent { flex: 1; padding: 1.25rem; padding-right: 2.25rem; background: none; border: none; border-radius: var(--radius); text-align: left; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+.cardDelete { position: absolute; top: 0; right: 0; width: 2rem; height: 2rem; padding: 0; background: transparent; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer; border-radius: 0 var(--radius) 0 0; display: flex; align-items: center; justify-content: center; }
+.cardDelete:hover { color: var(--red); background: rgba(238, 45, 65, 0.08); }
+.customTag { font-size: 0.65rem; font-weight: 600; color: var(--accent); margin-left: 0.35rem; padding: 0.1rem 0.35rem; background: var(--accent-soft); border-radius: 4px; vertical-align: middle; }
+.name { display: block; font-weight: 700; color: var(--text); margin-bottom: 0.35rem; font-size: 1rem; flex-shrink: 0; min-height: 1.5em; line-height: 1.3; }
+.desc { display: -webkit-box; font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; flex: 1; min-height: 0; }

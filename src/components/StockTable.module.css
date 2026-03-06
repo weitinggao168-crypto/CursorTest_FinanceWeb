@@ -1,0 +1,23 @@
+.section { margin-bottom: 2rem; }
+.headerRow { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1rem; }
+.title { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin: 0; text-transform: uppercase; letter-spacing: 0.12em; }
+.badge { font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--accent-gradient); padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); box-shadow: 0 2px 8px var(--accent-glow); }
+.btnAddAll { font-size: 0.8rem; font-weight: 700; padding: 0.4rem 0.9rem; background: var(--surface); color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-pill); }
+.btnAddAll:hover { background: var(--accent-soft); }
+.wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-light); background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px rgba(30, 64, 175, 0.06); }
+[data-theme="dark"] .wrap { box-shadow: var(--shadow), 0 0 0 1px rgba(59, 130, 246, 0.1); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.table th, .table td { padding: 0.9rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border-light); }
+.table th { background: var(--surface-hover); color: var(--text-muted); font-weight: 700; white-space: nowrap; font-size: 0.75rem; }
+.table tbody tr:hover { background: var(--surface-hover); }
+.table tbody tr:last-child td { border-bottom: none; }
+.table td { color: var(--text); font-weight: 500; }
+.cellNameCode { display: flex; flex-direction: column; gap: 0.2rem; }
+.cellName { font-weight: 700; color: var(--text); }
+.cellCode { font-size: 0.8rem; color: var(--text-muted); }
+.btnAdd { padding: 0.45rem 1rem; font-size: 0.8rem; font-weight: 700; background: var(--accent-gradient); color: #fff; border: none; border-radius: var(--radius-pill); }
+.btnAdd:hover:not(:disabled) { opacity: 0.95; box-shadow: 0 4px 16px var(--accent-glow); }
+.btnAdd:disabled { background: var(--border); color: var(--text-muted); cursor: default; }
+.up { color: var(--red); font-weight: 600; }
+.down { color: var(--green); font-weight: 600; }
+.empty { color: var(--text-muted); padding: 3rem 2rem; text-align: center; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-light); }
