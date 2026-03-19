@@ -12,6 +12,9 @@ export function ConfirmModal({ isOpen, onClose, onConfirm, title, message, confi
   return (
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.modalTopBar}>
+          <button type="button" className={styles.modalBack} onClick={onClose} aria-label="返回">← 返回</button>
+        </div>
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.message}>{message}</p>
         <div className={styles.actions}>

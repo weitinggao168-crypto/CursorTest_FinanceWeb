@@ -3,6 +3,9 @@
 [data-theme="dark"] .header { background: linear-gradient(120deg, #161618 0%, #1a1820 40%, #16161a 100%); }
 .headerInner { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
 .headerLeft { flex: 1; min-width: 0; }
+.headerRight { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+.profileLink { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.profileLink:hover { text-decoration: underline; }
 .themeToggle { flex-shrink: 0; display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.85rem; background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-pill); color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
 .themeToggle:hover { color: var(--text); border-color: var(--text-muted); }
 .themeToggle svg { width: 1.1rem; height: 1.1rem; opacity: 0.9; }

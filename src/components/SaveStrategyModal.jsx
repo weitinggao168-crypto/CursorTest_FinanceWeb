@@ -25,6 +25,9 @@ export function SaveStrategyModal({ isOpen, onClose, onSave, isNewStrategy }) {
   return (
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.modalTopBar}>
+          <button type="button" className={styles.modalBack} onClick={onClose} aria-label="返回">← 返回</button>
+        </div>
         <h3 className={styles.title}>保存策略</h3>
         <p className={styles.hint}>
           {isNewStrategy

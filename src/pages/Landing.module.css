@@ -1,0 +1,525 @@
+.page {
+  min-height: 100vh;
+  padding: 1.25rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 140% 100% at 20% 0%, rgba(30, 64, 175, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 80% at 90% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 45%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, transparent 30%);
+  position: relative;
+}
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(30, 64, 175, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(30, 64, 175, 0.03) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----- Header：与 hero 同宽，右上角按钮与 mockup 最右端对齐 ----- */
+.header {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 与左侧主区统一：主按钮 = 免费试用 1 个月，次按钮 = 手机号登录 */
+.headerBtnPrimary {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--accent-gradient);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.headerBtnPrimary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.headerBtnSecondary {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.headerBtnSecondary:hover {
+  background: var(--accent-soft);
+}
+
+/* ----- Hero: 左右结构，整体下移，左侧与右侧 mockup 顶对齐 ----- */
+.hero {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+  margin: 0 auto;
+  padding-top: 5rem;
+}
+
+.heroLeft {
+  flex: 0 1 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding-top: 0;
+}
+
+.heroRight {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 720px;
+}
+
+.title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.titleMuted {
+  color: var(--text-secondary);
+}
+
+.titleBold {
+  color: var(--text);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 2rem 0;
+  letter-spacing: 0.02em;
+}
+
+/* ----- 右侧：桌面 mockup 放大 + 浮动小标签 ----- */
+.mockupWrap {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  min-width: 0;
+}
+
+/* 电脑 mockup 背后：参考图的多层有机光晕（紫→粉渐变、柔和扩散） */
+.mockupWrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 130%;
+  border-radius: 55% 45% 52% 48% / 48% 55% 45% 52%;
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.2) 0%, rgba(196, 181, 253, 0.15) 35%, rgba(244, 114, 182, 0.12) 70%, rgba(251, 207, 232, 0.08) 100%);
+  z-index: 0;
+  filter: blur(48px);
+  opacity: 0.95;
+}
+
+.mockupWrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  width: 115%;
+  height: 105%;
+  border-radius: 42% 58% 55% 45% / 60% 42% 58% 40%;
+  background: linear-gradient(140deg, rgba(124, 58, 237, 0.25) 0%, rgba(167, 139, 250, 0.18) 45%, rgba(236, 72, 153, 0.12) 100%);
+  z-index: 0;
+  filter: blur(32px);
+  opacity: 0.9;
+}
+
+.desktopMockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.desktopScreen {
+  width: 100%;
+  min-height: 420px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* 浮动小标签：自选股、涨幅、策略等 */
+.floatTag {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.5rem 0.85rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  z-index: 2;
+  animation: tagFloat 4s ease-in-out infinite;
+}
+
+.floatTag[data-glow="red"] {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 24px rgba(238, 45, 65, 0.25);
+}
+
+.floatTag[data-glow="accent"] {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 24px var(--accent-glow);
+}
+
+.floatTag:nth-child(1) { animation-delay: 0s; }
+.floatTag:nth-child(2) { animation-delay: 0.6s; }
+.floatTag:nth-child(3) { animation-delay: 1.2s; }
+.floatTag:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes tagFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.floatTag[data-pos="tl"] {
+  top: -8%;
+  left: -6%;
+}
+
+.floatTag[data-pos="tr"] {
+  top: -5%;
+  right: -4%;
+}
+
+.floatTag[data-pos="bl"] {
+  bottom: 8%;
+  left: -8%;
+}
+
+.floatTag[data-pos="br"] {
+  bottom: 12%;
+  right: -5%;
+}
+
+.tagLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.tagValue {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tagValueUp {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.mockupBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.mockupDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+.mockupLabel {
+  margin-left: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.mockupChips {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+
+.mockupChips span {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.mockupContent {
+  padding: 0 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mockupSectionTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 0 0 10px 0;
+}
+
+.mockupTable {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.mockupTableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.mockupStockRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.8rem;
+}
+
+.mockupStockRow:last-child {
+  border-bottom: none;
+}
+
+.mockupNameCode {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mockupName {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mockupCode {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.mockupChangeUp {
+  font-weight: 700;
+  color: var(--red);
+}
+
+.mockupChangeDown {
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ----- Actions：所有按钮等宽 ----- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 1.25rem;
+}
+
+.ctaPrimary {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--accent-gradient);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  transition: opacity 0.2s, transform 0.2s;
+  box-sizing: border-box;
+}
+
+.ctaPrimary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.ctaSecondary {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+
+.ctaSecondary:hover {
+  background: var(--accent-soft);
+}
+
+.socialRow {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.ctaWechat,
+.ctaAlipay {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.ctaWechat:hover {
+  border-color: #07c160;
+  background: rgba(7, 193, 96, 0.08);
+}
+
+.ctaAlipay:hover {
+  border-color: #1677ff;
+  background: rgba(22, 119, 255, 0.08);
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.hint a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hint a:hover {
+  text-decoration: underline;
+}
+
+/* 小屏：左右改为上下堆叠 */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .heroLeft {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroRight {
+    order: -1;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .mockupWrap {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .floatTag[data-pos="tl"] { left: 0; top: -5%; }
+  .floatTag[data-pos="tr"] { right: 0; top: -3%; }
+  .floatTag[data-pos="bl"] { left: 0; bottom: 5%; }
+  .floatTag[data-pos="br"] { right: 0; bottom: 8%; }
+
+  .actions {
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
